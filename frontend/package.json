@@ -26,7 +26,7 @@
     ]
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=24"
   },
   "dependencies": {
     "@apollo/client": "3.8.10",
@@ -67,7 +67,7 @@
     "zustand": "4.5.7"
   },
   "devDependencies": {
-    "@badeball/cypress-cucumber-preprocessor": "18.0.6",
+    "@badeball/cypress-cucumber-preprocessor": "28.0.1",
     "@bahmutov/cypress-esbuild-preprocessor": "2.2.8",
     "@faker-js/faker": "8.4.1",
     "@mswjs/http-middleware": "0.8.0",
@@ -83,7 +83,7 @@
     "@typescript-eslint/eslint-plugin": "5.62.0",
     "concurrently": "8.2.2",
     "cors": "2.8.6",
-    "cypress": "13.3.3",
+    "cypress": "16.3.0",
     "esbuild": "0.19.12",
     "eslint": "8.44.0",
     "eslint-config-next": "13.4.19",
