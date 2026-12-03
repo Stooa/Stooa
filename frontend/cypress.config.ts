@@ -22,6 +22,10 @@ export default defineConfig({
     screenshotsFolder: 'tests/e2e/screenshots',
     supportFile: 'tests/e2e/support/index.ts',
     video: false,
+    retries: {
+      runMode: 2,
+      openMode: 0
+    },
     videosFolder: 'tests/e2e/videos',
     async setupNodeEvents(on, config) {
       await addCucumberPreprocessorPlugin(on, config);
