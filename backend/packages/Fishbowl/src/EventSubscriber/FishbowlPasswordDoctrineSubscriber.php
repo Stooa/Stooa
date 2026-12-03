@@ -26,6 +26,7 @@ class FishbowlPasswordDoctrineSubscriber implements EventSubscriberInterface
     }
 
     /** @return array<int, string> */
+    #[\Override]
     public function getSubscribedEvents(): array
     {
         return [

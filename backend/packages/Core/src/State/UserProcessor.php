@@ -20,17 +20,15 @@ use App\Core\Security\PasswordEncoderService;
 use App\Core\Service\MailerService;
 
 /**
- * @implements ProcessorInterface<User>
+ * @implements ProcessorInterface<User, User>
  */
-final class UserProcessor implements ProcessorInterface
+final readonly class UserProcessor implements ProcessorInterface
 {
     public function __construct(
-        /**
-         * @var ProcessorInterface<User>
-         */
-        private readonly ProcessorInterface $decorated,
-        private readonly PasswordEncoderService $passwordEncoder,
-        private readonly MailerService $mailerService
+        /** @var ProcessorInterface<User, User> */
+        private ProcessorInterface $decorated,
+        private PasswordEncoderService $passwordEncoder,
+        private MailerService $mailerService,
     ) {
     }
 
@@ -38,6 +36,7 @@ final class UserProcessor implements ProcessorInterface
      * @param array<mixed> $uriVariables
      * @param array<mixed> $context
      */
+    #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): User
     {
         if ($data instanceof User) {

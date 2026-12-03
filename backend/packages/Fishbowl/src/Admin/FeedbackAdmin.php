@@ -24,21 +24,26 @@ use Sonata\DoctrineORMAdminBundle\Filter\DateRangeFilter;
 use Sonata\DoctrineORMAdminBundle\Filter\ModelFilter;
 use Sonata\Form\Type\DateRangePickerType;
 
-/** @extends AbstractAdmin<Feedback> */
+/**
+ * @extends AbstractAdmin<Feedback>
+ */
 class FeedbackAdmin extends AbstractAdmin
 {
     /** @param mixed[] $sortValues */
+    #[\Override]
     protected function configureDefaultSortValues(array &$sortValues): void
     {
         $sortValues['_sort_by'] = 'createdDateTime';
         $sortValues['_sort_order'] = 'DESC';
     }
 
+    #[\Override]
     protected function configureRoutes(RouteCollectionInterface $collection): void
     {
         $collection->remove('create');
     }
 
+    #[\Override]
     protected function configureDatagridFilters(DatagridMapper $filter): void
     {
         $filter
@@ -60,6 +65,7 @@ class FeedbackAdmin extends AbstractAdmin
             ]);
     }
 
+    #[\Override]
     protected function configureListFields(ListMapper $list): void
     {
         $list
@@ -73,6 +79,7 @@ class FeedbackAdmin extends AbstractAdmin
             ->add('timezone');
     }
 
+    #[\Override]
     protected function configureFormFields(FormMapper $form): void
     {
         $form

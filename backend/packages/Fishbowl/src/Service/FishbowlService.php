@@ -54,7 +54,7 @@ class FishbowlService
         private readonly Security $security,
         private readonly GuestRepository $guestRepository,
         private readonly ParticipantRepository $participantRepository,
-        private readonly TranslatorInterface $translator
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -227,7 +227,7 @@ class FishbowlService
      */
     private function buildParticipants(array $participants, Fishbowl $fishbowl, ?UserInterface $currentUser): array
     {
-        return array_map(fn (Participant $participant) => [
+        return array_map(static fn (Participant $participant) => [
             'id' => $participant->getId(),
             'lastPing' => $participant->getLastPing(),
             'name' => $participant->getUserName(),

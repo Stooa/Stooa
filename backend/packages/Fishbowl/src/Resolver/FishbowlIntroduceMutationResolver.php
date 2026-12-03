@@ -22,11 +22,12 @@ class FishbowlIntroduceMutationResolver implements MutationResolverInterface
 {
     public function __construct(
         private readonly FishbowlRepository $repository,
-        private readonly WorkflowInterface $fishbowlStateMachine
+        private readonly WorkflowInterface $fishbowlStateMachine,
     ) {
     }
 
     /** @param mixed[] $context */
+    #[\Override]
     public function __invoke(?object $item, array $context): ?object
     {
         if (!isset($context['args']['input']['slug'])) {
@@ -39,11 +40,11 @@ class FishbowlIntroduceMutationResolver implements MutationResolverInterface
             return null;
         }
 
-        if (!$this->fishbowlStateMachine->can($fishbowl, FISHBOWL::TRANSITION_INTRODUCE)) {
+        if (!$this->fishbowlStateMachine->can($fishbowl, Fishbowl::TRANSITION_INTRODUCE)) {
             return null;
         }
 
-        $this->fishbowlStateMachine->apply($fishbowl, FISHBOWL::TRANSITION_INTRODUCE);
+        $this->fishbowlStateMachine->apply($fishbowl, Fishbowl::TRANSITION_INTRODUCE);
 
         return $fishbowl;
     }

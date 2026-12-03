@@ -25,7 +25,9 @@ use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQuery;
 
-/** @extends AbstractAdmin<Topic> */
+/**
+ * @extends AbstractAdmin<Topic>
+ */
 class TopicAdmin extends AbstractAdmin
 {
     protected ?TopicService $topicService = null;
@@ -35,16 +37,18 @@ class TopicAdmin extends AbstractAdmin
         $this->topicService = $topicService;
     }
 
+    #[\Override]
     public function prePersist($object): void
     {
         $object->generateTranslationId();
     }
 
+    #[\Override]
     public function preBatchAction(
         string $actionName,
         ProxyQueryInterface $query,
         array &$idx,
-        bool $allElements = false
+        bool $allElements = false,
     ): void {
         if ('delete' === $actionName) {
             $this->topicService?->removeTopics($idx);
@@ -53,11 +57,13 @@ class TopicAdmin extends AbstractAdmin
         parent::preBatchAction($actionName, $query, $idx, $allElements);
     }
 
+    #[\Override]
     protected function configure(): void
     {
         $this->setTemplate('list', 'sonata/list.html.twig');
     }
 
+    #[\Override]
     protected function configureRoutes(RouteCollectionInterface $collection): void
     {
         $collection->add('move', $this->getRouterIdParameter() . '/move/{position}', [
@@ -67,6 +73,7 @@ class TopicAdmin extends AbstractAdmin
         $collection->remove('show');
     }
 
+    #[\Override]
     protected function configureQuery(ProxyQueryInterface $query): ProxyQueryInterface
     {
         if ($query instanceof ProxyQuery) {
@@ -79,18 +86,21 @@ class TopicAdmin extends AbstractAdmin
     }
 
     /** @param mixed[] $sortValues */
+    #[\Override]
     protected function configureDefaultSortValues(array &$sortValues): void
     {
         $sortValues['_sort_by'] = 'name';
         $sortValues['_sort_order'] = 'ASC';
     }
 
+    #[\Override]
     protected function configureDatagridFilters(DatagridMapper $filter): void
     {
         $filter
             ->add('name');
     }
 
+    #[\Override]
     protected function configureListFields(ListMapper $list): void
     {
         $list
@@ -106,6 +116,7 @@ class TopicAdmin extends AbstractAdmin
             ]);
     }
 
+    #[\Override]
     protected function configureFormFields(FormMapper $form): void
     {
         $form
@@ -121,6 +132,7 @@ class TopicAdmin extends AbstractAdmin
             ->end();
     }
 
+    #[\Override]
     protected function preRemove(object $object): void
     {
         $this->topicService?->removeFromTree($object);

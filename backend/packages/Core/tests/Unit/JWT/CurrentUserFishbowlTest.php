@@ -32,6 +32,7 @@ class CurrentUserFishbowlTest extends TestCase
     protected CurrentUserFishbowl $currentUserFishbowl;
     protected User $user;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

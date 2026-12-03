@@ -69,6 +69,7 @@ class FishbowlTransitionsSubscriber implements EventSubscriberInterface
         $this->repository->persist($fishbowl);
     }
 
+    #[\Override]
     public static function getSubscribedEvents(): iterable
     {
         return [

@@ -40,11 +40,11 @@ use Symfony\Component\Validator\Constraints as Assert;
 )]
 class Feedback implements \Stringable
 {
-    final public const ORIGIN_FISHBOWL = 'fishbowl';
-    final public const ORIGIN_THANK_YOU = 'thank-you';
-    final public const SATISFACTION_SAD = 'sad';
-    final public const SATISFACTION_NEUTRAL = 'neutral';
-    final public const SATISFACTION_HAPPY = 'happy';
+    final public const string ORIGIN_FISHBOWL = 'fishbowl';
+    final public const string ORIGIN_THANK_YOU = 'thank-you';
+    final public const string SATISFACTION_SAD = 'sad';
+    final public const string SATISFACTION_NEUTRAL = 'neutral';
+    final public const string SATISFACTION_HAPPY = 'happy';
 
     /**
      * @var array<string, string>
@@ -112,6 +112,7 @@ class Feedback implements \Stringable
         $this->createdDateTime = new \DateTimeImmutable();
     }
 
+    #[\Override]
     public function __toString(): string
     {
         $uid = $this->getId();

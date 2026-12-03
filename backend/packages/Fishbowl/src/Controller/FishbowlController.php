@@ -23,7 +23,7 @@ final class FishbowlController extends AbstractController
 {
     public function __construct(
         private readonly FishbowlService $fishbowlService,
-        private readonly PrivateFishbowlService $privateFishbowlService
+        private readonly PrivateFishbowlService $privateFishbowlService,
     ) {
     }
 
@@ -36,7 +36,7 @@ final class FishbowlController extends AbstractController
         }
 
         return new JsonResponse(['response' => [
-            'participantId' => '/participants/' . $participant->getId(),
+            'participantId' => '/participants/' . (string) $participant->getId(),
             'participantSlug' => $participant->getFishbowl()?->getSlug(),
         ]]);
     }

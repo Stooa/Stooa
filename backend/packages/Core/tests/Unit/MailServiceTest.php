@@ -41,6 +41,7 @@ class MailServiceTest extends TestCase
     private string $from;
     private string $appUrl;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->mailer = $this->createMock(MailerInterface::class);

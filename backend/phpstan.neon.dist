@@ -25,9 +25,7 @@ parameters:
         - packages/Fishbowl/config
         - packages/Fishbowl/tests
     symfony:
-        container_xml_path: '%rootDir%/../../../var/cache/test/App_KernelTestDebugContainer.xml'
+        containerXmlPath: '%rootDir%/../../../var/cache/test/App_KernelTestDebugContainer.xml'
     treatPhpDocTypesAsCertain: false
-    checkGenericClassInNonGenericObjectType: true
-    checkMissingIterableValueType: true
     checkMissingVarTagTypehint: true
     checkMissingTypehints: true

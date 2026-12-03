@@ -75,6 +75,7 @@ class Topic implements TreeInterface, \Stringable
         $this->children = new ArrayCollection();
     }
 
+    #[\Override]
     public function __toString(): string
     {
         return $this->getName() ?? '';
@@ -92,6 +93,7 @@ class Topic implements TreeInterface, \Stringable
         return $this;
     }
 
+    #[\Override]
     public function getName(): ?string
     {
         return $this->name;
@@ -104,7 +106,7 @@ class Topic implements TreeInterface, \Stringable
         return $this;
     }
 
-    public function setParent(self $parent = null): void
+    public function setParent(?self $parent = null): void
     {
         $this->parent = $parent;
     }
@@ -114,21 +116,25 @@ class Topic implements TreeInterface, \Stringable
         return $this->parent;
     }
 
+    #[\Override]
     public function getRgt(): ?int
     {
         return $this->rgt;
     }
 
+    #[\Override]
     public function getLft(): ?int
     {
         return $this->lft;
     }
 
+    #[\Override]
     public function getLvl(): ?int
     {
         return $this->lvl;
     }
 
+    #[\Override]
     public function getRoot(): ?self
     {
         return $this->root;

@@ -67,6 +67,7 @@ class PrivateFishbowlValidatorTest extends ConstraintValidatorTestCase
             ->assertRaised();
     }
 
+    #[\Override]
     protected function createValidator(): PrivateFishbowlValidator
     {
         return new PrivateFishbowlValidator();

@@ -33,6 +33,7 @@ class FishbowlTransitionsSubscriberTest extends TestCase
     /** @var Stub&FishbowlRepository */
     private Stub $repository;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

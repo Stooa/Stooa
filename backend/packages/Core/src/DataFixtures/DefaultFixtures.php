@@ -30,8 +30,9 @@ class DefaultFixtures extends Fixture
      * This is the default admin password for the staging environment.
      * The password is "admin", and it is only for testing purposes.
      */
-    private const ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
+    private const string ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
 
+    #[\Override]
     public function load(ObjectManager $manager): void
     {
         SonataUserUserFactory::createOne([
@@ -74,13 +75,13 @@ class DefaultFixtures extends Fixture
             'privacyPolicy' => true,
         ])->object();
 
-        ParticipantFactory::createMany(50, fn () => ['guest' => GuestFactory::createOne()]);
+        ParticipantFactory::createMany(50, static fn () => ['guest' => GuestFactory::createOne()]);
 
-        ParticipantFactory::createMany(50, fn () => ['user' => UserFactory::createOne()]);
+        ParticipantFactory::createMany(50, static fn () => ['user' => UserFactory::createOne()]);
 
         $yesterday = new \DateTime('- 1 days');
 
-        FishbowlFactory::createMany(50, fn (int $i) => [
+        FishbowlFactory::createMany(50, static fn (int $i) => [
             'startDateTime' => $yesterday->modify("- {$i} minutes"),
             'timezone' => 'Europe/Madrid',
             'duration' => \DateTime::createFromFormat('!H:i', '02:00'),
@@ -88,10 +89,10 @@ class DefaultFixtures extends Fixture
             'host' => $host,
             'participants' => [
                 ParticipantFactory::createOne(['user' => $host])->object(),
-                ...ParticipantFactory::createMany(random_int(0, 4), fn () => ['user' => UserFactory::createOne()]),
-                ...ParticipantFactory::createMany(random_int(0, 4), fn () => ['guest' => GuestFactory::createOne()]),
+                ...ParticipantFactory::createMany(random_int(0, 4), static fn () => ['user' => UserFactory::createOne()]),
+                ...ParticipantFactory::createMany(random_int(0, 4), static fn () => ['guest' => GuestFactory::createOne()]),
             ],
-            'feedbacks' => FeedbackFactory::createMany(random_int(0, 10), fn () => ['participant' => ParticipantFactory::random()]),
+            'feedbacks' => FeedbackFactory::createMany(random_int(0, 10), static fn () => ['participant' => ParticipantFactory::random()]),
         ]);
     }
 }

@@ -27,7 +27,7 @@ class FishbowlStateProvider implements ProviderInterface
 {
     public function __construct(
         private readonly PrivateFishbowlService $privateFishbowlService,
-        private readonly CollectionProvider $collectionProvider
+        private readonly CollectionProvider $collectionProvider,
     ) {
     }
 
@@ -35,6 +35,7 @@ class FishbowlStateProvider implements ProviderInterface
      * @param array<array-key, mixed> $uriVariables
      * @param array<mixed> $context
      */
+    #[\Override]
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): Paginator
     {
         /** @var Paginator $fishbowls */

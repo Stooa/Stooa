@@ -16,10 +16,13 @@ namespace App\Core\Factory;
 use App\Core\Entity\Guest;
 use Zenstruck\Foundry\ModelFactory;
 
-/** @extends ModelFactory<Guest> */
+/**
+ * @extends ModelFactory<Guest>
+ */
 final class GuestFactory extends ModelFactory
 {
     /** @return array<string, mixed> */
+    #[\Override]
     protected function getDefaults(): array
     {
         return [
@@ -27,6 +30,7 @@ final class GuestFactory extends ModelFactory
         ];
     }
 
+    #[\Override]
     protected static function getClass(): string
     {
         return Guest::class;

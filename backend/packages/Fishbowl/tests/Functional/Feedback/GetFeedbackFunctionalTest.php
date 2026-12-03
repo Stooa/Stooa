@@ -27,9 +27,10 @@ class GetFeedbackFunctionalTest extends ApiTestCase
     use Factories;
     use ResetDatabase;
 
-    private const ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
+    private const string ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
     private User $host;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -52,7 +53,7 @@ class GetFeedbackFunctionalTest extends ApiTestCase
 
         $responseArray = $response->toArray();
 
-        $this->assertSame('/feedback/' . $feedback->getId(), $responseArray['@id']);
+        $this->assertSame('/feedback/' . (string) $feedback->getId(), $responseArray['@id']);
         $this->assertSame('Feedback', $responseArray['@type']);
         $this->assertSame($feedback->getSatisfaction(), $responseArray['satisfaction']);
         $this->assertSame($feedback->getOrigin(), $responseArray['origin']);
@@ -62,7 +63,7 @@ class GetFeedbackFunctionalTest extends ApiTestCase
 
     private function getFeedback(?UuidInterface $feedbackId, string $token): ResponseInterface
     {
-        return static::createClient()->request('GET', '/feedback/' . $feedbackId, [
+        return static::createClient()->request('GET', '/feedback/' . (string) $feedbackId, [
             'auth_bearer' => $token,
         ]);
     }

@@ -26,9 +26,10 @@ class RecoverPasswordFunctionalTest extends ApiTestCase
     use Factories;
     use MailerAssertionsTrait;
     use ResetDatabase;
-    private const ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
+    private const string ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
     private User $host;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

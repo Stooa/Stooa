@@ -37,6 +37,7 @@ class ParticipantRepositoryTest extends KernelTestCase
      * $container->get() is considered internal and is not well detected by Psalm,
      * this will change once we migrate to Foundry and remove our DoctrineTestCase
      */
+    #[\Override]
     protected function setUp(): void
     {
         parent::bootKernel();
@@ -51,8 +52,8 @@ class ParticipantRepositoryTest extends KernelTestCase
         $user = UserFactory::createOne()->object();
 
         ParticipantFactory::createOne([
-           'fishbowl' => $fishbowl,
-           'user' => $user,
+            'fishbowl' => $fishbowl,
+            'user' => $user,
         ]);
 
         $participant = $this->participantRepository->findUserInFishbowl($fishbowl, $user);

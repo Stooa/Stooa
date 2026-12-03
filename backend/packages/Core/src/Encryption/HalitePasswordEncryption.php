@@ -20,10 +20,11 @@ use ParagonIE\HiddenString\HiddenString;
 class HalitePasswordEncryption implements PasswordEncryptionInterface
 {
     public function __construct(
-        private readonly string $key
+        private readonly string $key,
     ) {
     }
 
+    #[\Override]
     public function encrypt(?string $password): ?string
     {
         if (null === $password) {
@@ -36,6 +37,7 @@ class HalitePasswordEncryption implements PasswordEncryptionInterface
         );
     }
 
+    #[\Override]
     public function decrypt(?string $cipherPassword): ?string
     {
         if (null === $cipherPassword) {

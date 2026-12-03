@@ -29,6 +29,7 @@ class CurrentUserRoomTest extends TestCase
     private RequestStack $requestStack;
     private User $user;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

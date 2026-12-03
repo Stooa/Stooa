@@ -32,6 +32,7 @@ class SelfHostedTokenGeneratorTest extends TestCase
     private Stub $currentUserFishbowl;
     private User $user;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

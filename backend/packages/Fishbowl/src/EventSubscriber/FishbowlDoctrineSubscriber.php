@@ -21,6 +21,7 @@ use Doctrine\ORM\Events;
 class FishbowlDoctrineSubscriber implements EventSubscriberInterface
 {
     /** @return array<int, string> */
+    #[\Override]
     public function getSubscribedEvents(): array
     {
         return [

@@ -33,6 +33,7 @@ class FishbowlControllerTest extends TestCase
     /** @var MockObject&PrivateFishbowlService */
     private MockObject $privateFishbowlService;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -88,7 +89,7 @@ class FishbowlControllerTest extends TestCase
         $participant = new Participant();
 
         $jsonResponse = new JsonResponse(['response' => [
-            'participantId' => '/participants/' . $participant->getId(),
+            'participantId' => '/participants/' . (string) $participant->getId(),
             'participantSlug' => $participant->getFishbowl()?->getSlug(),
         ]]);
 

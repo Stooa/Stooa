@@ -26,11 +26,12 @@ class FishbowlValidateStage implements ValidateStageInterface
     public function __construct(
         private readonly ValidateStageInterface $decorated,
         private readonly Security $security,
-        private readonly FishbowlService $service
+        private readonly FishbowlService $service,
     ) {
     }
 
     /** @param mixed[] $context */
+    #[\Override]
     public function __invoke(object $object, string $resourceClass, Operation $operation, array $context): void
     {
         if ($object instanceof Fishbowl && null === $object->getId()) {

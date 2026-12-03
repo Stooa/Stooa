@@ -29,6 +29,7 @@ class FishbowlDoctrineSubscriberTest extends TestCase
 
     private FishbowlDoctrineSubscriber $subscriber;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

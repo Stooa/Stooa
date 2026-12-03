@@ -31,6 +31,7 @@ class FishbowlResolverTest extends TestCase
     /** @var MockObject&PrivateFishbowlService */
     private MockObject $privateFishbowlService;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

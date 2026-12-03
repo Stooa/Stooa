@@ -26,6 +26,7 @@ class TranslateJWTAuthenticationFailureResponse implements EventSubscriberInterf
     {
     }
 
+    #[\Override]
     public static function getSubscribedEvents(): array
     {
         return [

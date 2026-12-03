@@ -25,6 +25,7 @@ class ValidResetPasswordTokenValidator extends ConstraintValidator
     {
     }
 
+    #[\Override]
     public function validate(mixed $value, Constraint $constraint): void
     {
         if (!$constraint instanceof ValidResetPasswordToken) {

@@ -25,21 +25,26 @@ use Sonata\DoctrineORMAdminBundle\Filter\DateRangeFilter;
 use Sonata\DoctrineORMAdminBundle\Filter\ModelFilter;
 use Sonata\Form\Type\DateRangePickerType;
 
-/** @extends AbstractAdmin<Participant> */
+/**
+ * @extends AbstractAdmin<Participant>
+ */
 class ParticipantAdmin extends AbstractAdmin
 {
     /** @param mixed[] $sortValues */
+    #[\Override]
     protected function configureDefaultSortValues(array &$sortValues): void
     {
         $sortValues['_sort_by'] = 'lastPing';
         $sortValues['_sort_order'] = 'DESC';
     }
 
+    #[\Override]
     protected function configureRoutes(RouteCollectionInterface $collection): void
     {
         $collection->remove('create');
     }
 
+    #[\Override]
     protected function configureDatagridFilters(DatagridMapper $filter): void
     {
         $filter
@@ -67,6 +72,7 @@ class ParticipantAdmin extends AbstractAdmin
             ]);
     }
 
+    #[\Override]
     protected function configureListFields(ListMapper $list): void
     {
         $list
@@ -76,6 +82,7 @@ class ParticipantAdmin extends AbstractAdmin
             ->add('lastPing');
     }
 
+    #[\Override]
     protected function configureFormFields(FormMapper $form): void
     {
         $form

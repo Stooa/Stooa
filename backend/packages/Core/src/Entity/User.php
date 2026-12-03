@@ -192,6 +192,7 @@ class User implements UserInterface, \Stringable, PasswordAuthenticatedUserInter
         $this->topics = new ArrayCollection();
     }
 
+    #[\Override]
     public function __toString(): string
     {
         return $this->getFullName() . ' (' . $this->getUserIdentifier() . ')';
@@ -250,11 +251,13 @@ class User implements UserInterface, \Stringable, PasswordAuthenticatedUserInter
         return $this;
     }
 
+    #[\Override]
     public function getUserIdentifier(): string
     {
         return (string) $this->email;
     }
 
+    #[\Override]
     public function getRoles(): array
     {
         $roles = $this->roles;
@@ -271,6 +274,7 @@ class User implements UserInterface, \Stringable, PasswordAuthenticatedUserInter
         return $this;
     }
 
+    #[\Override]
     public function getPassword(): string
     {
         return (string) $this->password;
@@ -450,6 +454,7 @@ class User implements UserInterface, \Stringable, PasswordAuthenticatedUserInter
         return null;
     }
 
+    #[\Override]
     public function eraseCredentials(): void
     {
         $this->plainPassword = null;

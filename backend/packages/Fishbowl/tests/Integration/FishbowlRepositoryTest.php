@@ -34,6 +34,7 @@ class FishbowlRepositoryTest extends KernelTestCase
      * $container->get() is considered internal and is not well detected by Psalm,
      * this will change once we migrate to Foundry and remove our DoctrineTestCase
      */
+    #[\Override]
     protected function setUp(): void
     {
         parent::bootKernel();

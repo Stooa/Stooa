@@ -28,7 +28,6 @@ use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Translation\Translator;
-use Webmozart\Assert\Assert;
 
 class FishbowlServiceTest extends TestCase
 {
@@ -41,6 +40,7 @@ class FishbowlServiceTest extends TestCase
     private MockObject $translator;
     private MockObject $logger;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->fishbowlRepository = $this->createMock(FishbowlRepository::class);
@@ -77,7 +77,7 @@ class FishbowlServiceTest extends TestCase
         $fishbowl = new Fishbowl();
         $fishbowl->setName('fishbowl name');
         $fishbowl->setTimezone('Europe/Madrid');
-        $fishbowl->setDuration((new \DateTimeImmutable())->setTime(1, 0));
+        $fishbowl->setDuration(new \DateTimeImmutable()->setTime(1, 0));
         $fishbowl->setStartDateTime(new \DateTimeImmutable());
         $fishbowl->setCurrentStatus(Fishbowl::STATUS_RUNNING);
 
@@ -94,11 +94,9 @@ class FishbowlServiceTest extends TestCase
         $fishbowl = new Fishbowl();
         $fishbowl->setName('fishbowl name');
         $fishbowl->setTimezone('Europe/Madrid');
-        $fishbowl->setDuration((new \DateTimeImmutable())->setTime(1, 0));
+        $fishbowl->setDuration(new \DateTimeImmutable()->setTime(1, 0));
 
-        $date = (new \DateTimeImmutable())->sub(new \DateInterval('PT48H'));
-
-        Assert::notFalse($date);
+        $date = new \DateTimeImmutable()->sub(new \DateInterval('PT48H'));
 
         $fishbowl->setStartDateTime($date);
 

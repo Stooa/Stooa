@@ -24,5 +24,6 @@ class SonataUserUser extends BaseUser
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column(type: 'integer')]
+    #[\Override]
     protected $id;
 }

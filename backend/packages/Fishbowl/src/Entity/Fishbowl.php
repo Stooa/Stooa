@@ -128,14 +128,14 @@ use Webmozart\Assert\Assert as MAssert;
 class Fishbowl implements \Stringable
 {
     use TimestampableEntity;
-    final public const TRANSITION_INTRODUCE = 'introduce';
-    final public const TRANSITION_RUN = 'run';
-    final public const TRANSITION_NO_INTRO_RUN = 'no_intro_run';
-    final public const TRANSITION_FINISH = 'finish';
-    final public const STATUS_NOT_STARTED = 'not_started';
-    final public const STATUS_INTRODUCTION = 'introduction';
-    final public const STATUS_RUNNING = 'running';
-    final public const STATUS_FINISHED = 'finished';
+    final public const string TRANSITION_INTRODUCE = 'introduce';
+    final public const string TRANSITION_RUN = 'run';
+    final public const string TRANSITION_NO_INTRO_RUN = 'no_intro_run';
+    final public const string TRANSITION_FINISH = 'finish';
+    final public const string STATUS_NOT_STARTED = 'not_started';
+    final public const string STATUS_INTRODUCTION = 'introduction';
+    final public const string STATUS_RUNNING = 'running';
+    final public const string STATUS_FINISHED = 'finished';
     /**
      * @var array<string, string>
      *
@@ -268,6 +268,7 @@ class Fishbowl implements \Stringable
         $this->topics = new ArrayCollection();
     }
 
+    #[\Override]
     public function __toString(): string
     {
         $uid = $this->getId();
@@ -635,11 +636,11 @@ class Fishbowl implements \Stringable
 
     public function getHostName(): ?string
     {
-        if (null === $this->getHost()) {
+        $host = $this->getHost();
+
+        if (null === $host) {
             return '';
         }
-        $host = $this->getHost();
-        MAssert::isInstanceOf($host, User::class);
 
         return $host->getName() ?? '';
     }

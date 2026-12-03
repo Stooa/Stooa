@@ -34,6 +34,7 @@ class HostValidatorTest extends TestCase
     protected Stub $currentUserRoom;
     protected User $user;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

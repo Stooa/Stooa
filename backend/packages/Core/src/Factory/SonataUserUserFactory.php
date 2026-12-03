@@ -16,10 +16,13 @@ namespace App\Core\Factory;
 use App\Core\Entity\SonataUserUser;
 use Zenstruck\Foundry\ModelFactory;
 
-/** @extends ModelFactory<SonataUserUser> */
+/**
+ * @extends ModelFactory<SonataUserUser>
+ */
 final class SonataUserUserFactory extends ModelFactory
 {
     /** @return array<string, mixed> */
+    #[\Override]
     protected function getDefaults(): array
     {
         return [
@@ -30,6 +33,7 @@ final class SonataUserUserFactory extends ModelFactory
         ];
     }
 
+    #[\Override]
     protected static function getClass(): string
     {
         return SonataUserUser::class;

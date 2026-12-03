@@ -34,6 +34,7 @@ class JWTCreatedSubscriberTest extends TestCase
     private MockObject $tokenGenerator;
     private User $user;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->user = UserFactory::createOne()->object();

@@ -28,9 +28,10 @@ class UpdateFishbowlFunctionalTest extends ApiTestCase
     use Factories;
     use ResetDatabase;
 
-    private const ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
+    private const string ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
     private User $host;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -49,7 +50,7 @@ class UpdateFishbowlFunctionalTest extends ApiTestCase
         $hostToken = $this->logIn($this->host);
 
         $newFishbowl = FishbowlFactory::createOne([
-           'name' => 'New fishbowl name',
+            'name' => 'New fishbowl name',
         ])->object();
 
         $response = $this->callGQLWithToken($fishbowlWithoutHost->getId(), $hostToken, $newFishbowl);
@@ -142,7 +143,7 @@ class UpdateFishbowlFunctionalTest extends ApiTestCase
                 'query' => $updateMutation,
                 'variables' => [
                     'input' => [
-                        'id' => '/fishbowls/' . $id,
+                        'id' => '/fishbowls/' . (string) $id,
                         'name' => $newFishbowl->getName(),
                         'description' => $newFishbowl->getDescription(),
                         'locale' => $newFishbowl->getLocale(),

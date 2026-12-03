@@ -27,10 +27,11 @@ class FishbowlWorkflowFunctionalTest extends ApiTestCase
     use Factories;
     use ResetDatabase;
 
-    private const ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
+    private const string ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
     private User $host;
     private User $user;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -57,7 +58,7 @@ class FishbowlWorkflowFunctionalTest extends ApiTestCase
         string $mutationName,
         string $functionName,
         string $initialStatus,
-        bool $hasIntroduction
+        bool $hasIntroduction,
     ): void {
         self::bootKernel();
 
@@ -95,7 +96,7 @@ class FishbowlWorkflowFunctionalTest extends ApiTestCase
         string $functionName,
         string $initialStatus,
         string $finalStatus,
-        bool $hasIntroduction
+        bool $hasIntroduction,
     ): void {
         self::bootKernel();
 
@@ -132,7 +133,7 @@ class FishbowlWorkflowFunctionalTest extends ApiTestCase
         string $mutationName,
         string $functionName,
         string $initialStatus,
-        bool $hasIntroduction
+        bool $hasIntroduction,
     ): void {
         self::bootKernel();
 

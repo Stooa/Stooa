@@ -16,10 +16,13 @@ namespace App\Fishbowl\Factory;
 use App\Fishbowl\Entity\Feedback;
 use Zenstruck\Foundry\ModelFactory;
 
-/** @extends ModelFactory<Feedback> */
+/**
+ * @extends ModelFactory<Feedback>
+ */
 final class FeedbackFactory extends ModelFactory
 {
     /** @return array<string, mixed> */
+    #[\Override]
     protected function getDefaults(): array
     {
         return [
@@ -39,6 +42,7 @@ final class FeedbackFactory extends ModelFactory
         ];
     }
 
+    #[\Override]
     protected static function getClass(): string
     {
         return Feedback::class;

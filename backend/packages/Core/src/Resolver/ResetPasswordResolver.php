@@ -26,11 +26,12 @@ class ResetPasswordResolver implements MutationResolverInterface
     public function __construct(
         private readonly UserRepository $userRepository,
         private readonly MailerService $mailerService,
-        private readonly ResetPasswordHelperInterface $helper
+        private readonly ResetPasswordHelperInterface $helper,
     ) {
     }
 
     /** @param mixed[] $context */
+    #[\Override]
     public function __invoke(?object $item, array $context): ?object
     {
         $email = $context['args']['input']['email'];

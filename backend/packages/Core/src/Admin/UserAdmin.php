@@ -26,7 +26,9 @@ use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\LocaleType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 
-/** @extends AbstractAdmin<User> */
+/**
+ * @extends AbstractAdmin<User>
+ */
 class UserAdmin extends AbstractAdmin
 {
     protected ?PasswordEncoderService $passwordEncoder = null;
@@ -42,6 +44,7 @@ class UserAdmin extends AbstractAdmin
         $this->mailerService = $mailerService;
     }
 
+    #[\Override]
     public function prePersist($object): void
     {
         if (null !== $this->passwordEncoder) {
@@ -52,6 +55,7 @@ class UserAdmin extends AbstractAdmin
         }
     }
 
+    #[\Override]
     public function preUpdate($object): void
     {
         if (null !== $this->passwordEncoder) {
@@ -59,6 +63,7 @@ class UserAdmin extends AbstractAdmin
         }
     }
 
+    #[\Override]
     protected function configureFormOptions(array &$formOptions): void
     {
         if (!$this->hasSubject()) {
@@ -73,12 +78,14 @@ class UserAdmin extends AbstractAdmin
     }
 
     /** @param mixed[] $sortValues */
+    #[\Override]
     protected function configureDefaultSortValues(array &$sortValues): void
     {
         $sortValues['_sort_by'] = 'createdAt';
         $sortValues['_sort_order'] = 'DESC';
     }
 
+    #[\Override]
     protected function configureDatagridFilters(DatagridMapper $filter): void
     {
         $filter
@@ -87,6 +94,7 @@ class UserAdmin extends AbstractAdmin
             ->add('email');
     }
 
+    #[\Override]
     protected function configureListFields(ListMapper $list): void
     {
         $list
@@ -104,6 +112,7 @@ class UserAdmin extends AbstractAdmin
             ]);
     }
 
+    #[\Override]
     protected function configureFormFields(FormMapper $form): void
     {
         $required = !$this->hasSubject() || null === $this->getSubject()->getId();

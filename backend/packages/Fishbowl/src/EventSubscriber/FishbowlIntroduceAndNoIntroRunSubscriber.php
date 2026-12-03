@@ -35,6 +35,7 @@ class FishbowlIntroduceAndNoIntroRunSubscriber implements EventSubscriberInterfa
         }
     }
 
+    #[\Override]
     public static function getSubscribedEvents(): array
     {
         return [
