@@ -32,6 +32,7 @@ class FishbowlWorkflowSubscriberTest extends TestCase
     private MockObject $security;
     private FishbowlWorkflowSubscriber $subscriber;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->security = $this->createMock(Security::class);

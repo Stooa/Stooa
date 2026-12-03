@@ -20,6 +20,9 @@ use Ramsey\Uuid\UuidInterface;
 use SymfonyCasts\Bundle\ResetPassword\Model\ResetPasswordRequestInterface;
 use SymfonyCasts\Bundle\ResetPassword\Model\ResetPasswordRequestTrait;
 
+/**
+ * @implements ResetPasswordRequestInterface<User>
+ */
 #[ORM\Entity(repositoryClass: ResetPasswordRequestRepository::class)]
 class ResetPasswordRequest implements ResetPasswordRequestInterface
 {
@@ -37,7 +40,7 @@ class ResetPasswordRequest implements ResetPasswordRequestInterface
         private readonly User $user,
         \DateTimeInterface $expiresAt,
         string $selector,
-        string $hashedToken
+        string $hashedToken,
     ) {
         $this->initialize($expiresAt, $selector, $hashedToken);
     }
@@ -47,6 +50,7 @@ class ResetPasswordRequest implements ResetPasswordRequestInterface
         return $this->id;
     }
 
+    #[\Override]
     public function getUser(): User
     {
         return $this->user;

@@ -24,11 +24,12 @@ class FishbowlResolver implements QueryItemResolverInterface
 {
     public function __construct(
         private readonly FishbowlRepository $repository,
-        private readonly PrivateFishbowlService $privateFishbowlService
+        private readonly PrivateFishbowlService $privateFishbowlService,
     ) {
     }
 
     /** @param mixed[] $context */
+    #[\Override]
     public function __invoke(?object $item, array $context): object
     {
         if (null === $item) {

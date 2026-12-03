@@ -39,6 +39,7 @@ class WorkflowMutationResolverTest extends TestCase
     /** @var array<string, mixed> */
     private array $context;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->repository = $this->createStub(FishbowlRepository::class);

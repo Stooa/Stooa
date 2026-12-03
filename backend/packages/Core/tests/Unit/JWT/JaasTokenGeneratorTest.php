@@ -37,6 +37,7 @@ class JaasTokenGeneratorTest extends TestCase
     private string $apiKey;
     private bool $transcriptionEnabled;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

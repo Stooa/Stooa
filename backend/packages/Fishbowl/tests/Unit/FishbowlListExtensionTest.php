@@ -31,6 +31,7 @@ class FishbowlListExtensionTest extends TestCase
     /** @var Stub&EntityManager */
     private Stub $entityManager;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

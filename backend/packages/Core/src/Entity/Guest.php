@@ -51,6 +51,7 @@ class Guest implements \Stringable
     #[ORM\Column(type: 'string')]
     private ?string $name = null;
 
+    #[\Override]
     public function __toString(): string
     {
         $uid = $this->getId();

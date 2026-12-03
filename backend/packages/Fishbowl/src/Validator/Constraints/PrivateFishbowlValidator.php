@@ -21,6 +21,7 @@ use Symfony\Component\Validator\Exception\UnexpectedValueException;
 
 class PrivateFishbowlValidator extends ConstraintValidator
 {
+    #[\Override]
     public function validate(mixed $value, Constraint $constraint): void
     {
         if (!$constraint instanceof PrivateFishbowl) {

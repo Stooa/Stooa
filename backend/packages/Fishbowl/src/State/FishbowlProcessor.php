@@ -19,16 +19,14 @@ use App\Core\Service\MailerService;
 use App\Fishbowl\Entity\Fishbowl;
 
 /**
- * @implements ProcessorInterface<Fishbowl>
+ * @implements ProcessorInterface<Fishbowl, Fishbowl>
  */
-final class FishbowlProcessor implements ProcessorInterface
+final readonly class FishbowlProcessor implements ProcessorInterface
 {
     public function __construct(
-        /**
-         * @var ProcessorInterface<Fishbowl>
-         */
-        private readonly ProcessorInterface $decorated,
-        private readonly MailerService $mailerService
+        /** @var ProcessorInterface<Fishbowl, Fishbowl> */
+        private ProcessorInterface $decorated,
+        private MailerService $mailerService,
     ) {
     }
 
@@ -38,6 +36,7 @@ final class FishbowlProcessor implements ProcessorInterface
      *
      * @return Fishbowl
      */
+    #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = [])
     {
         $result = $this->decorated->process($data, $operation, $uriVariables, $context);

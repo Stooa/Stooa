@@ -20,27 +20,33 @@ use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 
-/** @extends AbstractAdmin<ResetPasswordRequest> */
+/**
+ * @extends AbstractAdmin<ResetPasswordRequest>
+ */
 class ResetPasswordRequestAdmin extends AbstractAdmin
 {
     /** @param mixed[] $sortValues */
+    #[\Override]
     protected function configureDefaultSortValues(array &$sortValues): void
     {
         $sortValues['_sort_by'] = 'requestedAt';
         $sortValues['_sort_order'] = 'DESC';
     }
 
+    #[\Override]
     protected function configureRoutes(RouteCollectionInterface $collection): void
     {
         $collection->remove('create');
     }
 
+    #[\Override]
     protected function configureDatagridFilters(DatagridMapper $filter): void
     {
         $filter
             ->add('user');
     }
 
+    #[\Override]
     protected function configureListFields(ListMapper $list): void
     {
         $list
@@ -50,6 +56,7 @@ class ResetPasswordRequestAdmin extends AbstractAdmin
             ->add('user');
     }
 
+    #[\Override]
     protected function configureFormFields(FormMapper $form): void
     {
         $form

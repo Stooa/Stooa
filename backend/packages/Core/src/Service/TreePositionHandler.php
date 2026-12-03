@@ -22,6 +22,7 @@ class TreePositionHandler implements PositionHandlerInterface
     {
     }
 
+    #[\Override]
     public function countNextSiblings(object $entity): int
     {
         $repository = $this->getRepository($entity);
@@ -29,6 +30,7 @@ class TreePositionHandler implements PositionHandlerInterface
         return \count($repository->getNextSiblings($entity));
     }
 
+    #[\Override]
     public function countPrevSiblings(object $entity): int
     {
         $repository = $this->getRepository($entity);
@@ -36,6 +38,7 @@ class TreePositionHandler implements PositionHandlerInterface
         return \count($repository->getPrevSiblings($entity));
     }
 
+    #[\Override]
     public function move(object $entity, string $movePosition): void
     {
         $repository = $this->getRepository($entity);

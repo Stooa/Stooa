@@ -26,7 +26,7 @@ class FishbowlCreatorResolver implements QueryItemResolverInterface
     public function __construct(
         private readonly FishbowlRepository $repository,
         private readonly Security $security,
-        private readonly PrivateFishbowlService $privateFishbowlService
+        private readonly PrivateFishbowlService $privateFishbowlService,
     ) {
     }
 
@@ -35,6 +35,7 @@ class FishbowlCreatorResolver implements QueryItemResolverInterface
      *
      * @return Fishbowl
      */
+    #[\Override]
     public function __invoke(?object $item, array $context): object
     {
         if (!isset($context['args']['slug'])) {

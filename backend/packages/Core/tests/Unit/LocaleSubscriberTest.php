@@ -25,6 +25,7 @@ class LocaleSubscriberTest extends TestCase
     private RequestEvent $event;
     private LocaleSubscriber $subscriber;
 
+    #[\Override]
     protected function setUp(): void
     {
         $locales = ['en', 'es', 'ca'];

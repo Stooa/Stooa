@@ -30,7 +30,7 @@ class MailerService
         private readonly TranslatorInterface $translator,
         private readonly PrivateFishbowlService $privateFishbowlService,
         private readonly string $from,
-        private readonly string $appUrl
+        private readonly string $appUrl,
     ) {
     }
 
@@ -40,7 +40,7 @@ class MailerService
         // and we should use it here to know the locale for the email
         $locale = $user->getLocale();
 
-        $email = (new TemplatedEmail())
+        $email = new TemplatedEmail()
             ->from(new Address($this->from, $this->translator->trans('emails.from', [], null, $locale)))
             ->to((string) $user->getEmail())
             ->subject($this->translator->trans('emails.welcome_email.subject', [], null, $locale))
@@ -61,7 +61,7 @@ class MailerService
         // we send the password reset email in that locale
         $locale = $resetPassword->getLocale();
 
-        $email = (new TemplatedEmail())
+        $email = new TemplatedEmail()
             ->from(new Address($this->from, $this->translator->trans('emails.from', [], null, $locale)))
             ->to((string) $user->getEmail())
             ->subject($this->translator->trans('emails.reset_password_email.subject',
@@ -88,7 +88,7 @@ class MailerService
         $uid = $fishbowl->getId();
 
         if (null !== $user) {
-            $email = (new TemplatedEmail())
+            $email = new TemplatedEmail()
                 ->from(new Address($this->from, $this->translator->trans('emails.from', [], null, $locale)))
                 ->to((string) $user->getEmail())
                 ->subject($this->translator->trans(
@@ -100,7 +100,7 @@ class MailerService
                 ->htmlTemplate('emails/fishbowl-created.html.twig')
                 ->context([
                     'name' => $user->getName(),
-                    'fishbowlId' => null !== $uid ? $uid->toString() : '',
+                    'fishbowlId' => $uid?->toString() ?? '',
                     'fishbowlName' => $fishbowl->getName(),
                     'fishbowlDescription' => $fishbowl->getDescription(),
                     'fishbowlStartDate' => $fishbowl->getStartDateTimeFormatted(),

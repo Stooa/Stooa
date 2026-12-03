@@ -23,13 +23,14 @@ use ApiPlatform\OpenApi\Model\Response;
 use ApiPlatform\OpenApi\OpenApi;
 use Symfony\Component\HttpFoundation\Response as HttpFoundationResponse;
 
-final class OpenApiFactory implements OpenApiFactoryInterface
+final readonly class OpenApiFactory implements OpenApiFactoryInterface
 {
-    public function __construct(private readonly OpenApiFactoryInterface $decorated)
+    public function __construct(private OpenApiFactoryInterface $decorated)
     {
     }
 
     /** @param mixed[] $context */
+    #[\Override]
     public function __invoke(array $context = []): OpenApi
     {
         $openApi = $this->decorated->__invoke($context);
@@ -77,7 +78,7 @@ final class OpenApiFactory implements OpenApiFactoryInterface
             ],
         ];
         /** @psalm-suppress InvalidArgument */
-        $loginOperation = (new Operation('postCredentialsItem'))
+        $loginOperation = new Operation('postCredentialsItem')
             ->withTags(['Token'])
             ->withSummary('Get JWT token to login.')
             ->withRequestBody(new RequestBody('Create new JWT Token', new \ArrayObject([
@@ -90,7 +91,7 @@ final class OpenApiFactory implements OpenApiFactoryInterface
             ]);
 
         /** @psalm-suppress InvalidArgument */
-        $refreshTokenOperation = (new Operation('postRefreshCredentialsItem'))
+        $refreshTokenOperation = new Operation('postRefreshCredentialsItem')
             ->withTags(['Token'])
             ->withSummary('Get JWT token.')
             ->withRequestBody(new RequestBody('Create new JWT Token given a refresh token', new \ArrayObject([
@@ -105,8 +106,8 @@ final class OpenApiFactory implements OpenApiFactoryInterface
         $openApi = $openApi->withInfo(new Info('Stooa', 'v1'));
 
         $openApi->getComponents()->withSchemas($schemas);
-        $openApi->getPaths()->addPath('/login', (new PathItem())->withPost($loginOperation));
-        $openApi->getPaths()->addPath('/refresh-token', (new PathItem())->withPost($refreshTokenOperation));
+        $openApi->getPaths()->addPath('/login', new PathItem()->withPost($loginOperation));
+        $openApi->getPaths()->addPath('/refresh-token', new PathItem()->withPost($refreshTokenOperation));
 
         return $openApi;
     }

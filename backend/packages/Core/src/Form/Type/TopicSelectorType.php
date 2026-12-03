@@ -25,13 +25,16 @@ use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/** @psalm-suppress MissingTemplateParam */
+/**
+ * @extends AbstractType<mixed>
+ */
 class TopicSelectorType extends AbstractType
 {
     public function __construct(protected EntityManagerInterface $entityManager)
     {
     }
 
+    #[\Override]
     public function buildView(FormView $view, FormInterface $form, array $options): void
     {
         $sanitizedMap = [];
@@ -54,6 +57,7 @@ class TopicSelectorType extends AbstractType
         parent::buildView($view, $form, $options);
     }
 
+    #[\Override]
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
@@ -67,7 +71,13 @@ class TopicSelectorType extends AbstractType
         $resolver->setAllowedTypes('map', 'array');
     }
 
-    /** @return array<string, string> */
+    /**
+     * @phpstan-param Options<array<string, mixed>> $options
+     *
+     * @psalm-param Options $options
+     *
+     * @return array<string, string>
+     */
     public function getChoices(Options $options): array
     {
         if (null === $options['class']) {
@@ -100,17 +110,25 @@ class TopicSelectorType extends AbstractType
         return $choices;
     }
 
+    #[\Override]
     public function getParent(): string
     {
         return ModelType::class;
     }
 
+    #[\Override]
     public function getBlockPrefix(): string
     {
         return 'sonata_type_choice_field_mask';
     }
 
-    /** @return array<mixed, mixed> */
+    /**
+     * @phpstan-param Options<array<string, mixed>> $options
+     *
+     * @psalm-param Options $options
+     *
+     * @return array<mixed, mixed>
+     */
     private function getAllRootNodes(Options $options): array
     {
         /** @var NestedTreeRepository $repository */
@@ -149,7 +167,7 @@ class TopicSelectorType extends AbstractType
                 continue;
             }
 
-            $choices[$childId] = sprintf('%s %s', str_repeat(' - ', $level), $child->getName() ?? '');
+            $choices[$childId] = \sprintf('%s %s', str_repeat(' - ', $level), $child->getName() ?? '');
 
             $this->childWalker($child, $currentNode, $choices, $max_depth, $level + 1);
         }

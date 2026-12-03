@@ -16,18 +16,18 @@ namespace App\Core\JWT\Model\Payload;
 use App\Core\Entity\User;
 use Ramsey\Uuid\UuidInterface;
 
-final class UserPayload implements PayloadInterface
+final readonly class UserPayload implements PayloadInterface
 {
-    private readonly ?string $name;
-    private readonly ?string $email;
-    private readonly ?string $twitter;
-    private readonly ?string $linkedin;
+    private string $name;
+    private ?string $email;
+    private ?string $twitter;
+    private ?string $linkedin;
 
     public function __construct(
         User $user,
-        private readonly bool $moderator,
-        private readonly ?UuidInterface $id = null,
-        private readonly ?string $avatar = null
+        private bool $moderator,
+        private ?UuidInterface $id = null,
+        private ?string $avatar = null,
     ) {
         $this->name = $user->getFullName();
         $this->email = $user->getEmail();
@@ -36,6 +36,7 @@ final class UserPayload implements PayloadInterface
     }
 
     /** @return array<string, string|UuidInterface|null> */
+    #[\Override]
     public function toArray(): array
     {
         return [

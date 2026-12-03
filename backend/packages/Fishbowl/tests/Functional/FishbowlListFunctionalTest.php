@@ -26,9 +26,10 @@ class FishbowlListFunctionalTest extends ApiTestCase
     use Factories;
     use ResetDatabase;
 
-    private const ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
+    private const string ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
     private User $host;
 
+    #[\Override]
     protected function setUp(): void
     {
         self::bootKernel();
@@ -51,7 +52,7 @@ class FishbowlListFunctionalTest extends ApiTestCase
 
         $hostToken = $this->logIn($this->host);
 
-        $fiveHoursAgo = (new \DateTimeImmutable())->modify('-5 hour');
+        $fiveHoursAgo = new \DateTimeImmutable()->modify('-5 hour');
 
         $response = static::createClient()->request('GET', '/fishbowls', [
             'auth_bearer' => $hostToken,
@@ -86,7 +87,7 @@ class FishbowlListFunctionalTest extends ApiTestCase
 
         $hostToken = $this->logIn($this->host);
 
-        $fiveHoursAgo = (new \DateTimeImmutable())->modify('-5 hour');
+        $fiveHoursAgo = new \DateTimeImmutable()->modify('-5 hour');
 
         $response = static::createClient()->request('GET', '/fishbowls', [
             'query' => [
@@ -131,7 +132,7 @@ class FishbowlListFunctionalTest extends ApiTestCase
 
         $hostToken = $this->logIn($this->host);
 
-        $fiveHoursAgo = (new \DateTimeImmutable())->modify('-5 hour');
+        $fiveHoursAgo = new \DateTimeImmutable()->modify('-5 hour');
 
         $response = static::createClient()->request('GET', '/fishbowls', [
             'query' => [
@@ -175,7 +176,7 @@ class FishbowlListFunctionalTest extends ApiTestCase
 
         $hostToken = $this->logIn($this->host);
 
-        $fiveHoursAgo = (new \DateTimeImmutable())->modify('-5 hour');
+        $fiveHoursAgo = new \DateTimeImmutable()->modify('-5 hour');
 
         static::createClient()->request('GET', '/fishbowls', [
             'query' => [
@@ -237,7 +238,7 @@ class FishbowlListFunctionalTest extends ApiTestCase
 
         $hostToken = $this->logIn($this->host);
 
-        $fiveHoursAgo = (new \DateTimeImmutable())->modify('-5 hour');
+        $fiveHoursAgo = new \DateTimeImmutable()->modify('-5 hour');
 
         $response = static::createClient()->request('GET', '/fishbowls', [
             'query' => [

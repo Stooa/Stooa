@@ -32,9 +32,10 @@ class UpdateFeedbackFunctionalTest extends ApiTestCase
     use Factories;
     use ResetDatabase;
 
-    private const ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
+    private const string ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
     private User $host;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -84,8 +85,8 @@ class UpdateFeedbackFunctionalTest extends ApiTestCase
         $this->assertSame(Feedback::ORIGIN_FISHBOWL, $graphqlResponse['data']['updateFeedback']['feedback']['origin']);
         $this->assertSame(Feedback::SATISFACTION_NEUTRAL, $graphqlResponse['data']['updateFeedback']['feedback']['satisfaction']);
         $this->assertSame('This is a comment', $graphqlResponse['data']['updateFeedback']['feedback']['comment']);
-        $this->assertSame('/fishbowls/' . $fishbowl->getId(), $graphqlResponse['data']['updateFeedback']['feedback']['fishbowl']['id']);
-        $this->assertSame('/participants/' . $participant->getId(), $graphqlResponse['data']['updateFeedback']['feedback']['participant']['id']);
+        $this->assertSame('/fishbowls/' . (string) $fishbowl->getId(), $graphqlResponse['data']['updateFeedback']['feedback']['fishbowl']['id']);
+        $this->assertSame('/participants/' . (string) $participant->getId(), $graphqlResponse['data']['updateFeedback']['feedback']['participant']['id']);
     }
 
     private function callGQLWithToken(string $token, ?UuidInterface $id, Participant $participant, Fishbowl $fishbowl, string $satisfaction, string $origin): ResponseInterface
@@ -115,9 +116,9 @@ class UpdateFeedbackFunctionalTest extends ApiTestCase
                 'query' => $createMutation,
                 'variables' => [
                     'input' => [
-                        'id' => '/feedback/' . $id,
-                        'fishbowl' => '/fishbowls/' . $fishbowl->getId(),
-                        'participant' => '/participants/' . $participant->getId(),
+                        'id' => '/feedback/' . (string) $id,
+                        'fishbowl' => '/fishbowls/' . (string) $fishbowl->getId(),
+                        'participant' => '/participants/' . (string) $participant->getId(),
                         'email' => 'new@email.com',
                         'comment' => 'This is a comment',
                         'satisfaction' => $satisfaction,

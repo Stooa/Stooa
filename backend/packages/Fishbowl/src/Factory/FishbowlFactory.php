@@ -16,10 +16,13 @@ namespace App\Fishbowl\Factory;
 use App\Fishbowl\Entity\Fishbowl;
 use Zenstruck\Foundry\ModelFactory;
 
-/** @extends ModelFactory<Fishbowl> */
+/**
+ * @extends ModelFactory<Fishbowl>
+ */
 final class FishbowlFactory extends ModelFactory
 {
     /** @return array<string, mixed> */
+    #[\Override]
     protected function getDefaults(): array
     {
         return [
@@ -36,6 +39,7 @@ final class FishbowlFactory extends ModelFactory
         ];
     }
 
+    #[\Override]
     protected static function getClass(): string
     {
         return Fishbowl::class;

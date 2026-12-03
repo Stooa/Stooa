@@ -29,7 +29,9 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\LocaleType;
 use Symfony\Component\Form\Extension\Core\Type\TimezoneType;
 
-/** @extends AbstractAdmin<Fishbowl> */
+/**
+ * @extends AbstractAdmin<Fishbowl>
+ */
 class FishbowlAdmin extends AbstractAdmin
 {
     protected ?FishbowlService $fishbowlService = null;
@@ -39,6 +41,7 @@ class FishbowlAdmin extends AbstractAdmin
         $this->fishbowlService = $fishbowlService;
     }
 
+    #[\Override]
     public function prePersist($object): void
     {
         if (null !== $this->fishbowlService) {
@@ -63,12 +66,14 @@ class FishbowlAdmin extends AbstractAdmin
     }
 
     /** @param mixed[] $sortValues */
+    #[\Override]
     protected function configureDefaultSortValues(array &$sortValues): void
     {
         $sortValues['_sort_by'] = 'createdAt';
         $sortValues['_sort_order'] = 'DESC';
     }
 
+    #[\Override]
     protected function configureDatagridFilters(DatagridMapper $filter): void
     {
         $filter
@@ -91,6 +96,7 @@ class FishbowlAdmin extends AbstractAdmin
             ->add('isPrivate');
     }
 
+    #[\Override]
     protected function configureListFields(ListMapper $list): void
     {
         $list
@@ -112,6 +118,7 @@ class FishbowlAdmin extends AbstractAdmin
             ->add('slug');
     }
 
+    #[\Override]
     protected function configureFormFields(FormMapper $form): void
     {
         $form

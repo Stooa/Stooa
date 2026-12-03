@@ -31,9 +31,10 @@ class FishbowlDashboardListFunctionalTest extends ApiTestCase
     use Factories;
     use ResetDatabase;
 
-    private const ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
+    private const string ADMIN_PASSWORD = '$argon2id$v=19$m=65536,t=4,p=1$37ytdOiVjLdUPFfPRDALmA$xZsJ/uHJ1nTklxYMq1WrjhEPPN2E1HOtVXAyf4rTTV0';
     private User $host;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -53,7 +54,7 @@ class FishbowlDashboardListFunctionalTest extends ApiTestCase
         $this->createMultipleFishbowls(25, Fishbowl::STATUS_RUNNING, '- 1 day');
         $this->createMultipleFishbowls(25, Fishbowl::STATUS_FINISHED, '+ 30 minutes');
 
-        $threeHoursAgo = (new \DateTimeImmutable())->modify('-3 hour');
+        $threeHoursAgo = new \DateTimeImmutable()->modify('-3 hour');
 
         $response = static::createClient()->request('GET', '/fishbowls', [
             'query' => [
@@ -92,7 +93,7 @@ class FishbowlDashboardListFunctionalTest extends ApiTestCase
 
         $this->createPrivateFishbowlWithFeedbacks();
 
-        $threeHoursAgo = (new \DateTimeImmutable())->modify('-3 hour');
+        $threeHoursAgo = new \DateTimeImmutable()->modify('-3 hour');
 
         $response = static::createClient()->request('GET', '/fishbowls', [
             'query' => [
@@ -132,7 +133,7 @@ class FishbowlDashboardListFunctionalTest extends ApiTestCase
     {
         $hostToken = $this->logIn($this->host);
 
-        $threeHoursAgo = (new \DateTimeImmutable())->modify('-3 hour');
+        $threeHoursAgo = new \DateTimeImmutable()->modify('-3 hour');
 
         $first = FishbowlFactory::createOne([
             'name' => 'first',

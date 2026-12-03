@@ -22,14 +22,14 @@ use SymfonyCasts\Bundle\ResetPassword\ResetPasswordHelperInterface;
 use Webmozart\Assert\Assert;
 
 /**
- * @implements ProcessorInterface<User>
+ * @implements ProcessorInterface<mixed, User>
  */
-final class ChangePasswordProcessor implements ProcessorInterface
+final readonly class ChangePasswordProcessor implements ProcessorInterface
 {
     public function __construct(
-        private readonly PasswordEncoderService $passwordEncoder,
-        private readonly ResetPasswordHelperInterface $helper,
-        private readonly UserRepository $userRepository
+        private PasswordEncoderService $passwordEncoder,
+        private ResetPasswordHelperInterface $helper,
+        private UserRepository $userRepository,
     ) {
     }
 
@@ -40,6 +40,7 @@ final class ChangePasswordProcessor implements ProcessorInterface
      *
      * @return User
      */
+    #[\Override]
     public function process($data, Operation $operation, array $uriVariables = [], array $context = [])
     {
         $token = (string) $data->getToken();

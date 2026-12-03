@@ -37,6 +37,7 @@ class PrivateFishbowlServiceTest extends TestCase
     private RequestStack $requestStack;
     private PrivateFishbowlService $privateFishbowlService;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->halitePasswordEncryption = $this->createMock(HalitePasswordEncryption::class);

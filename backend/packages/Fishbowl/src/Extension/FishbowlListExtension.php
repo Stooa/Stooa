@@ -29,12 +29,13 @@ class FishbowlListExtension implements QueryCollectionExtensionInterface
     }
 
     /** @param array<array-key, mixed> $context */
+    #[\Override]
     public function applyToCollection(
         QueryBuilder $queryBuilder,
         QueryNameGeneratorInterface $queryNameGenerator,
         string $resourceClass,
-        Operation $operation = null,
-        array $context = []
+        ?Operation $operation = null,
+        array $context = [],
     ): void {
         if (Fishbowl::class !== $resourceClass || null === $user = $this->security->getUser()) {
             return;
@@ -44,7 +45,7 @@ class FishbowlListExtension implements QueryCollectionExtensionInterface
 
         $rootAlias = $queryBuilder->getRootAliases()[0];
 
-        $queryBuilder->andWhere(sprintf('%s.host = :host', $rootAlias));
+        $queryBuilder->andWhere(\sprintf('%s.host = :host', $rootAlias));
         $queryBuilder->setParameter('host', $user->getId(), 'uuid');
     }
 }

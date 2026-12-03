@@ -36,6 +36,7 @@ class FishbowlCreatorResolverTest extends TestCase
     /** @var MockObject&Security */
     private MockObject $security;
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

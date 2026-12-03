@@ -66,6 +66,7 @@ class Participant implements \Stringable
     #[ORM\OneToMany(mappedBy: 'participant', targetEntity: Feedback::class)]
     private Collection $feedbacks;
 
+    #[\Override]
     public function __toString(): string
     {
         return $this->getUserName();

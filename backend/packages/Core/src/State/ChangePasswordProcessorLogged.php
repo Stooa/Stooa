@@ -22,14 +22,14 @@ use Symfony\Bundle\SecurityBundle\Security;
 use Webmozart\Assert\Assert;
 
 /**
- * @implements ProcessorInterface<User>
+ * @implements ProcessorInterface<mixed, User>
  */
-final class ChangePasswordProcessorLogged implements ProcessorInterface
+final readonly class ChangePasswordProcessorLogged implements ProcessorInterface
 {
     public function __construct(
-        private readonly Security $security,
-        private readonly PasswordEncoderService $passwordEncoder,
-        private readonly UserRepository $userRepository
+        private Security $security,
+        private PasswordEncoderService $passwordEncoder,
+        private UserRepository $userRepository,
     ) {
     }
 
@@ -40,6 +40,7 @@ final class ChangePasswordProcessorLogged implements ProcessorInterface
      *
      * @return User
      */
+    #[\Override]
     public function process($data, Operation $operation, array $uriVariables = [], array $context = [])
     {
         /** @var User $user */

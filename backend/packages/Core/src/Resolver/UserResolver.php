@@ -30,6 +30,7 @@ class UserResolver implements QueryItemResolverInterface
      *
      * @return User
      */
+    #[\Override]
     public function __invoke(?object $item, array $context): object
     {
         $user = $this->security->getUser();

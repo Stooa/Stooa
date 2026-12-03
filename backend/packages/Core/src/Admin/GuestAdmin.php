@@ -20,33 +20,40 @@ use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 
-/** @extends AbstractAdmin<Guest> */
+/**
+ * @extends AbstractAdmin<Guest>
+ */
 class GuestAdmin extends AbstractAdmin
 {
     /** @param mixed[] $sortValues */
+    #[\Override]
     protected function configureDefaultSortValues(array &$sortValues): void
     {
         $sortValues['_sort_by'] = 'updatedAt';
         $sortValues['_sort_order'] = 'DESC';
     }
 
+    #[\Override]
     protected function configureRoutes(RouteCollectionInterface $collection): void
     {
         $collection->remove('create');
     }
 
+    #[\Override]
     protected function configureDatagridFilters(DatagridMapper $filter): void
     {
         $filter
             ->add('name');
     }
 
+    #[\Override]
     protected function configureListFields(ListMapper $list): void
     {
         $list
             ->add('name');
     }
 
+    #[\Override]
     protected function configureFormFields(FormMapper $form): void
     {
         $form

@@ -16,10 +16,13 @@ namespace App\Core\Factory;
 use App\Core\Entity\User;
 use Zenstruck\Foundry\ModelFactory;
 
-/** @extends ModelFactory<User> */
+/**
+ * @extends ModelFactory<User>
+ */
 final class UserFactory extends ModelFactory
 {
     /** @return array<string, mixed> */
+    #[\Override]
     protected function getDefaults(): array
     {
         return [
@@ -39,6 +42,7 @@ final class UserFactory extends ModelFactory
         ];
     }
 
+    #[\Override]
     protected static function getClass(): string
     {
         return User::class;

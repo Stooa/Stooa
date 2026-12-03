@@ -22,7 +22,11 @@ use SymfonyCasts\Bundle\ResetPassword\Persistence\Repository\ResetPasswordReques
 use SymfonyCasts\Bundle\ResetPassword\Persistence\ResetPasswordRequestRepositoryInterface;
 use Webmozart\Assert\Assert;
 
-/** @extends ServiceEntityRepository<ResetPasswordRequest> */
+/**
+ * @extends ServiceEntityRepository<ResetPasswordRequest>
+ *
+ * @implements ResetPasswordRequestRepositoryInterface<User>
+ */
 class ResetPasswordRequestRepository extends ServiceEntityRepository implements ResetPasswordRequestRepositoryInterface
 {
     use ResetPasswordRequestRepositoryTrait  {
