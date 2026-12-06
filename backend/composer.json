@@ -61,7 +61,7 @@
     "require-dev": {
         "doctrine/data-fixtures": "1.8.2",
         "ergebnis/composer-normalize": "2.59.0",
-        "friendsofphp/php-cs-fixer": "3.95.32",
+        "friendsofphp/php-cs-fixer": "3.95.33",
         "phpstan/phpstan": "2.3.7",
         "phpstan/phpstan-doctrine": "2.1.2",
         "phpstan/phpstan-phpunit": "2.1.6",
