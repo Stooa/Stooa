@@ -70,7 +70,7 @@
     "@badeball/cypress-cucumber-preprocessor": "28.0.1",
     "@bahmutov/cypress-esbuild-preprocessor": "2.2.8",
     "@faker-js/faker": "8.4.1",
-    "@mswjs/http-middleware": "0.8.0",
+    "@mswjs/http-middleware": "0.10.3",
     "@runroom/design-tokens": "2.5.7",
     "@svgr/webpack": "6.5.1",
     "@testing-library/cypress": "10.1.3",
