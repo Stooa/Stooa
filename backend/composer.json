@@ -55,7 +55,7 @@
         "symfonycasts/reset-password-bundle": "1.26.1",
         "twig/twig": "3.31.1",
         "webmozart/assert": "1.12.1",
-        "webonyx/graphql-php": "14.11.10",
+        "webonyx/graphql-php": "15.32.3",
         "zenstruck/foundry": "1.38.6"
     },
     "require-dev": {
